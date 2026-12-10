@@ -22,10 +22,10 @@ window.CONFIG = {
   storyEnding: "Well... that's how my little story began. But there's still one more thing I want to share with you.",
 
   song: {
-    title: "Our Song",
-    artist: "Artist Name",
+    title: "ชีวิตคืออะไร",
+    artist: "Covered by Nattapong",
     dedication: "Dedicated to you, {her}",
-    src: "music/demo-song.wav", // put your song in /music and change to "music/song.mp3"
+    src: "music/song.mp3", // put your song in /music and change to "music/song.mp3"
     cover: "",                  // e.g. "images/cover.jpg"
     teaser: "There's something I've been wanting to ask you...",
   },
