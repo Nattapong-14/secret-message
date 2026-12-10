@@ -1,0 +1,11 @@
+NO INSTALL NEEDED
+1. Unzip the folder.
+2. Double-click index.html. It opens in your browser.
+
+EDIT YOUR STORY
+- Open config.js in VS Code (or Notepad), change the text, save, refresh the browser.
+- Song: copy your MP3 into the "music" folder, then in config.js set  src: "music/song.mp3"
+- Photos, cover, cat GIFs: copy them into "images" and use "images/yourfile.jpg"
+
+SEND IT TO HER (free, no install)
+- Go to app.netlify.com/drop and drag this whole folder onto the page. You get a link to send her.
