@@ -4,57 +4,56 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>A Little Love Story</title>
-  <meta name="claude:search" content="A romantic interactive story in four chapters: open a love letter, watch a short cinematic story, listen to a dedicated song on a vinyl-style player, then answer a playful question with a runaway No button and a cat celebration. Soft pink and cream, mobile-first." />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;600;700&family=Trirong:ital,wght@0,400;0,600;1,400&family=Anuphan:wght@400;600;700&family=Charm:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 <main class="app">
   <div class="hearts" id="hearts"></div>
-  <header class="top"><span class="brand"><span class="wine">♥</span> A Little Love Story</span><span class="tag">a private screening</span></header>
+  <header class="top">
+    <span class="brand"><span class="wine">♥</span> <span data-i18n="brand"></span></span>
+  </header>
 
   <section class="stage" id="stage">
-    <!-- CHAPTER 1: LETTER -->
+    <!-- 1 LETTER -->
     <div class="chapter active">
       <div class="center-text">
-        <p class="eyebrow" id="letterEyebrow">a little something for you</p>
-        <h1 class="title" id="letterTitle">Hey, you.</h1>
-        <p class="muted" id="letterSub">I made something small, but it's filled with a lot of love.</p>
+        <p class="eyebrow" id="letterEyebrow"></p>
+        <h1 class="title" id="letterTitle"></h1>
+        <p class="muted" id="letterSub" data-i18n="sub1"></p>
         <button class="envelope" id="envelope" aria-label="Open the envelope">
           <span class="env-back"></span>
-          <span class="env-paper"><small id="toLine"></small><b>Hey, you.</b></span>
-          <span class="env-front"></span>
-          <span class="env-flap"></span>
-          <span class="seal">♥</span>
+          <span class="env-paper"><small id="toLine"></small><b data-i18n="hello"></b></span>
+          <span class="env-front"></span><span class="env-flap"></span><span class="seal">♥</span>
         </button>
-        <p class="hint" id="tapHint">Tap the envelope to open</p>
+        <p class="hint" id="tapHint" data-i18n="tap"></p>
       </div>
       <div class="letter hidden" id="letter">
-        <div class="paper"><p id="lGreet"></p><p id="lBody"></p><p class="sign" id="lSign"></p></div>
-        <button class="btn full" data-go="1">Open my story →</button>
+        <div class="paper" lang="th"><p id="lGreet"></p><p id="lBody"></p><p class="sign" id="lSign"></p></div>
+        <button class="btn full" data-go="1" data-i18n="openStory"></button>
       </div>
     </div>
 
-    <!-- CHAPTER 2: STORY -->
+    <!-- 2 STORY -->
     <div class="chapter">
       <div class="screen">
         <img id="scenePhoto" alt="" />
         <span class="glow g1"></span><span class="glow g2"></span>
         <div class="screen-in">
-          <div><p class="eyebrow pink" id="filmLabel"></p><h2>How it all started.</h2><p class="italic pink" id="starring"></p></div>
+          <div><p class="eyebrow pink" id="filmLabel"></p><h2 data-i18n="filmTitle"></h2><p class="italic pink" id="starring"></p></div>
           <p class="frame" id="frameLabel"></p>
         </div>
       </div>
       <div class="tabs" id="tabs"></div>
       <div class="card scene" id="sceneCard"></div>
-      <div class="row" id="sceneNav"><button class="link" id="prevScene">← Previous</button><button class="btn soft" id="nextScene">Next scene →</button></div>
+      <div class="row" id="sceneNav"><button class="link" id="prevScene" data-i18n="prev"></button><button class="btn soft" id="nextScene" data-i18n="next"></button></div>
     </div>
 
-    <!-- CHAPTER 3: SONG -->
+    <!-- 3 SONG -->
     <div class="chapter">
       <div class="screen center"><div class="vinyl" id="vinyl"><span class="label" id="cover">♥</span></div></div>
-      <h2 class="title italic left">A song for you.</h2>
-      <p class="muted">Press play and listen until the end. Something is waiting for you right after the last note.</p>
+      <h2 class="title italic left" data-i18n="songTitle"></h2>
+      <p class="muted" data-i18n="songHint"></p>
       <div class="card player">
         <div class="row">
           <button class="play" id="playBtn" aria-label="Play">▶</button>
@@ -64,13 +63,13 @@
         <div class="bars" id="bars"></div>
         <input type="range" id="seek" min="0" max="0" step="0.1" value="0" aria-label="Seek" />
         <div class="row small muted"><span id="time">0:00 / 0:00</span><span>🔊 <input type="range" id="vol" min="0" max="1" step="0.05" value="0.8" aria-label="Volume" /></span></div>
-        <p class="error hidden" id="songErr">Song file not found. Check the path in config.js, or tap MP3 to pick one.</p>
+        <p class="error hidden" id="songErr" data-i18n="songErr"></p>
       </div>
-      <p class="teaser hidden" id="teaser"></p>
-      <button class="link block" data-go="3">I'm ready</button>
+      <p class="teaser hidden" id="teaser" lang="th"></p>
+      <button class="link block" data-go="3" data-i18n="ready"></button>
     </div>
 
-    <!-- CHAPTER 4: THE QUESTION -->
+    <!-- 4 QUESTION -->
     <div class="chapter">
       <div class="ask" id="askBox">
         <svg viewBox="0 0 80 70" class="cat" aria-hidden="true">
@@ -80,26 +79,27 @@
           <path d="M36 44 Q40 48 44 44" stroke="#3a1420" stroke-width="2" fill="none" stroke-linecap="round"/>
           <path d="M40 70 l-6-6 a4 4 0 0 1 6-5 a4 4 0 0 1 6 5z" fill="#a3193f"/>
         </svg>
-        <p class="muted" id="qIntro"></p>
-        <h2 class="title" id="qAsk"></h2>
-        <p class="muted" id="qSub"></p>
-        <div class="row center gap"><button class="btn big" id="yesBtn">Yes ♥</button><button class="btn ghost" id="noBtn">No 🙈</button></div>
-        <p class="nomsg" id="noMsg"></p>
+        <p class="muted" id="qIntro" lang="th"></p>
+        <h2 class="title" id="qAsk" lang="th"></h2>
+        <p class="muted" id="qSub" lang="th"></p>
+        <div class="row center gap"><button class="btn big" id="yesBtn" data-i18n="yes"></button><button class="btn ghost" id="noBtn" data-i18n="no"></button></div>
+        <p class="nomsg" id="noMsg" lang="th"></p>
       </div>
       <div class="celebrate hidden" id="celebrate">
-        <div class="cat-frame"><img id="mainCat" alt="Dancing cat" /></div>
-        <h2 class="title wine" id="cTitle"></h2>
-        <p class="muted" id="cText"></p>
+        <div class="cat-frame"><img id="mainCat" alt="" /></div>
+        <h2 class="title wine" id="cTitle" lang="th"></h2>
+        <p class="muted" id="cText" lang="th"></p>
       </div>
     </div>
   </section>
 
   <footer class="bottom"><button id="prevCh" aria-label="Previous chapter">‹</button><div id="dots"></div><button id="nextCh" aria-label="Next chapter">›</button></footer>
 </main>
-<div class="fade hidden" id="fade"></div>
+<div class="fade hidden" id="fade" lang="th"></div>
 <audio id="audio" preload="auto"></audio>
 
-<script src="config.js"></script>
-<script src="app.js"></script>
+<script src="lang.js?v=5"></script>
+<script src="config.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
